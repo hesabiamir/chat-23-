@@ -1,0 +1,28 @@
+BARSAN R35.3.4 — تغییرات اصلی
+
+1) اصلاح False-Healthy:
+   R35.3.3 حتی هنگام شکست bootstrap برای /healthz پاسخ 200 می‌داد؛ در نتیجه Railway سرویس را Online نشان می‌داد ولی UI عملاً قابل استفاده نبود. اکنون healthcheck تنها بعد از core-ready موفق می‌شود.
+
+2) حذف گیرکردن صفحه اصلی:
+   مسیرهای / ، /widget ، /widget.js و thinking-loader از boot gate عبور می‌کنند و UI فوراً لود می‌شود. APIهای داده تا Ready شدن همچنان 503 کنترل‌شده می‌دهند.
+
+3) Bootstrap قابل بازیابی:
+   خطاهای موقت SQLite/Storage حداکثر 3 تلاش کوتاه دارند. خطای دائمی پنهان نمی‌شود و با BARSAN_BOOT_ERROR ثبت می‌شود.
+
+4) اصلاح SQLite lock در Railway:
+   lock فایل process-level روی Railway به‌صورت پیش‌فرض غیرفعال است. متغیر قدیمی SQLITE_REPLICA_LOCK_ENABLED=true هم در Railway اجرا نمی‌شود مگر SQLITE_REPLICA_LOCK_FORCE_ON_RAILWAY=true باشد.
+
+5) Schema self-repair:
+   علاوه بر migration revision، وجود جدول‌ها و ستون‌های حیاتی login/upload بررسی می‌شود. دیتابیس ناقص به‌جای skip شدن repair می‌شود.
+
+6) Admin bootstrap امن‌تر:
+   مالک موجود حفظ می‌شود حتی اگر username/email Variables تغییر کرده باشد. فقط ساخت دیتابیس جدید به INITIAL_ADMIN_PASSWORD نیاز دارد.
+
+7) Fast schema repair:
+   backfill/rebuild سنگین FTS و semantic از مسیر boot-critical حذف شد و به post-start maintenance منتقل شد.
+
+8) Diagnostic endpoint:
+   /api/v1/system/bootstrap بدون DB وضعیت bootstrap را نشان می‌دهد و API-key-like secrets را redact می‌کند.
+
+9) منابع:
+   هیچ منبع built-in داخل ZIP نیست. فقط منابع آپلودی مدیر استفاده می‌شوند.

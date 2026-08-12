@@ -1,0 +1,16 @@
+BARSAN R35.3.4 validation report
+
+pytest: 33 passed
+Python compile (-Werror): passed
+Fresh Railway-like startup: passed
+Fresh startup /healthz: HTTP 200 in ~1.66s total process startup on test container
+Core bootstrap reported: ~105ms on fresh empty SQLite test volume
+Fresh /readyz: HTTP 200
+Fresh /api/v1/system/bootstrap: HTTP 200
+Redeploy with existing owner and blank INITIAL_ADMIN_PASSWORD: passed
+Redeploy core bootstrap with current schema: ~7ms on test volume
+Old SQLITE_REPLICA_LOCK_ENABLED=true under Railway runtime: safely skipped; startup passed
+Fresh DB with missing INITIAL_ADMIN_PASSWORD: /healthz correctly stays 503, root UI remains HTTP 200, bootstrap endpoint exposes clear setup error
+Railway healthcheck timeout: 20 seconds (unchanged)
+Focused QA: preserved
+Bundled knowledge sources: none

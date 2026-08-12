@@ -1,0 +1,18 @@
+روش صحیح آپلود در GitHub / Railway
+
+1) فایل ZIP نهایی را باز کن.
+2) همه فایل‌های داخل ZIP را انتخاب کن.
+3) در GitHub Repository روی Add files > Upload files بزن.
+4) فایل‌ها باید مستقیم در Root Repository باشند، نه داخل پوشه‌ای مثل BARSAN_R35_3_4/.
+
+ساختار صحیح:
+repository/
+  Dockerfile
+  railway.json
+  requirements.lock.txt
+  main.py
+  ui_templates.py
+  ...
+
+این نسخه هیچ فایل منبع built-in چندده مگابایتی ندارد؛ کوچک بودن Build Context طبیعی است.
+منابع آموزشی را بعد از Deploy از پنل خود Barsan آپلود کن.

@@ -1,0 +1,6 @@
+# BARSAN R35.3.4 — Railway bootstrap recovery patch
+# API Key / JWT / رمزها را پاک یا جایگزین نمی‌کند؛ فقط این مقادیر را روی Railway اعمال کنید.
+SQLITE_REPLICA_LOCK_ENABLED=false
+SQLITE_REPLICA_LOCK_FORCE_ON_RAILWAY=false
+BOOT_RETRY_ATTEMPTS=3
+BOOT_RETRY_DELAY_SECONDS=0.6

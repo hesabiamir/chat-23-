@@ -1,0 +1,18 @@
+چک‌لیست Railway — BARSAN R35.3.4
+
+1) ZIP را باز کن و تمام فایل‌های داخل آن را در Root همان GitHub Repository جایگزین کن.
+2) Dockerfile و railway.json باید مستقیماً در Root باشند.
+3) API Keyها، JWT_SECRET، PROVIDER_KEY_ENCRYPTION_SECRET و رمز فعلی را پاک نکن.
+4) مقادیر فایل RAILWAY_VARIABLES_PATCH_R35_3_4.txt را روی Variables فعلی اعمال کن.
+5) اگر دیتابیس کاملاً جدید است، INITIAL_ADMIN_PASSWORD باید حداقل 8 کاراکتر باشد.
+6) Deploy جدید بزن. healthcheckTimeout همان 20 ثانیه باقی مانده است.
+7) ترتیب سالم Logs:
+   BARSAN_START
+   BARSAN_LIVE
+   BARSAN_READY
+8) بعد از Active شدن این مسیرها باید 200 بدهند:
+   /healthz
+   /readyz
+   /api/v1/system/bootstrap
+9) اگر BARSAN_BOOT_ERROR ثبت شد، Deploy نباید به‌صورت کاذب Online شود. /api/v1/system/bootstrap مرحله و علت را نشان می‌دهد.
+10) منابع را بعد از ورود از بخش «منابع سازمانی» خودت آپلود کن؛ منبع آماده داخل پروژه نیست.
